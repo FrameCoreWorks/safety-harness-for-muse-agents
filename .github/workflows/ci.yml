@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Check relative links in Markdown
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          root = os.getcwd()
+          pattern = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+          errors = []
+
+          for dirpath, dirnames, filenames in os.walk(root):
+              if ".git" in dirnames:
+                  dirnames.remove(".git")
+              for name in filenames:
+                  if not name.endswith(".md"):
+                      continue
+                  path = os.path.join(dirpath, name)
+                  with open(path, encoding="utf-8") as handle:
+                      text = handle.read()
+                  for target in pattern.findall(text):
+                      target = target.strip().strip("<>")
+                      if not target or target.startswith(("#", "http://", "https://", "mailto:")):
+                          continue
+                      target_path = target.split("#", 1)[0].split(" ", 1)[0]
+                      if not target_path:
+                          continue
+                      resolved = os.path.normpath(os.path.join(dirpath, target_path))
+                      if not os.path.exists(resolved):
+                          rel = os.path.relpath(path, root)
+                          errors.append(rel + ": missing link target " + target)
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("Relative links OK")
+          PY
+
+      - name: Check basic Markdown format
+        run: |
+          python3 - <<'PY'
+          import os
+          import sys
+
+          root = os.getcwd()
+          errors = []
+
+          for dirpath, dirnames, filenames in os.walk(root):
+              if ".git" in dirnames:
+                  dirnames.remove(".git")
+              for name in filenames:
+                  if name == "LICENSE" or not name.endswith(".md"):
+                      continue
+                  path = os.path.join(dirpath, name)
+                  rel = os.path.relpath(path, root)
+                  with open(path, "rb") as handle:
+                      data = handle.read()
+                  text = data.decode("utf-8")
+                  if "\t" in text:
+                      errors.append(rel + ": contains a tab")
+                  if not data.endswith(b"\n"):
+                      errors.append(rel + ": missing final newline")
+                  for number, line in enumerate(text.split("\n"), start=1):
+                      if line != line.rstrip(" \t"):
+                          errors.append(rel + ":" + str(number) + ": trailing whitespace")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("Markdown format OK")
+          PY
+
+      - name: Run test generators in dry-run mode
+        run: |
+          count=0
+          for script in tests/generators/*.py; do
+            count=$((count + 1))
+            echo "Dry run: $script"
+            python3 "$script" --dry-run
+          done
+          if [ "$count" -ne 3 ]; then
+            echo "Expected 3 generator scripts in tests/generators/, found $count"
+            exit 1
+          fi
