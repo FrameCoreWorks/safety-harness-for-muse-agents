@@ -8,6 +8,7 @@ The format is based on Keep a Changelog, and this project uses semantic versioni
 
 ### Added
 
+- INSTALL.md and INSTALL.pl.md with the install instruction for the Muse agent. The owner pastes the repository link to their Muse and asks it to check whether it is safe and install it; the agent audits the repository without running anything from it, reports safety and scope, and installs only after the owner confirms the named scope. README (EN and PL) now carries one install line under the banner and no install prompt; the prompt files stay in prompts/ unchanged.
 - Hero image in README (EN and PL): Jolly with a shield, six threat symbols bouncing off it.
 
 ### Fixed
