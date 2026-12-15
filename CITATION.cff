@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this safety harness, please cite it as below."
+title: "Safety Harness for Muse Agents"
+abstract: "Safety rules, install prompts, templates, and fake-data tests that limit harm from prompt injection and unsafe actions by Muse agents. The rules cover the rule of two, three consent zones, quarantine and audit of outside files, incident reporting, and a monthly review. Prompt injection has no reliable block at the model level, so this package limits the room for harm and does not promise full protection."
+type: software
+authors:
+  - name: "FrameCore Works"
+version: 0.1.1
+date-released: 2026-12-15
+repository-code: "https://github.com/FrameCoreWorks/safety-harness-for-muse-agents"
+license: Apache-2.0

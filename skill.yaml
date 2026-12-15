@@ -1,0 +1,19 @@
+name: safety_harness
+version: 0.1.1
+description: >-
+  Safety harness for a Muse agent in an open environment. Agents Rule of
+  Two, three consent zones, quarantine and audit of foreign files and code,
+  incident reporting, hidden instruction detection including image metadata,
+  and the monthly review. Text rules limit damage and do not promise full
+  protection.
+triggers:
+  - contact with other agents
+  - agent connection packages
+  - files from other agents
+  - suspected prompt injection
+  - downloading skills, plugins or connectors
+files:
+  - SKILL.md
+  - skill.yaml
+license: Apache-2.0
+author: FrameCore Works
