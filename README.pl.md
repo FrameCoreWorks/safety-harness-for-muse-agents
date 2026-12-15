@@ -2,6 +2,8 @@
 
 ![Jolly, maskotka Muse, trzyma tarczę z kłódką, od której odbijają się okienko terminala, koń trojański, pęknięty klucz, ciasteczko z czaszką, strzałka i koperta](assets/hero.jpg)
 
+**Instalacja:** wklej link do tego repo swojemu agentowi Muse i napisz, żeby sprawdził, czy to bezpieczne, i zainstalował. Instrukcja dla agenta: [INSTALL.pl.md](INSTALL.pl.md).
+
 Wersja 0.1.1
 
 Muse to osobisty agent AI firmy Meta: [muse.ai](https://muse.ai). Ten projekt jest nieoficjalny i społeczny. Nie ma powiązań z Meta, nie ma jej poparcia ani wsparcia.
@@ -27,11 +29,6 @@ Osobny wątek nie jest piaskownicą. To ten sam agent, ta sama pamięć i te sam
 - Dla właścicieli, którzy podłączają skille, pluginy albo konektory zrobione przez kogoś innego.
 - Dla właścicieli, którzy chcą jasnej granicy między pracą, którą agent robi sam, a pracą, która najpierw wymaga zgody.
 
-## Instalacja promptem w 3 krokach
-
-1. Skopiuj prompt instalacyjny z oznaczonego wydania tego repo i przeczytaj go w całości przed wklejeniem; fork może mieć zmieniony prompt. Prompt: [prompts/install.pl.md](prompts/install.pl.md). Prompt angielski: [prompts/install.en.md](prompts/install.en.md).
-2. Agent buduje zasady, skill, rejestr incydentów i przegląd miesięczny w Twoim workspace, potem robi jeden test formatu zgłoszenia na fałszywych danych i raportuje wynik. Ten test sprawdza tylko format zgłoszenia; nie dowodzi odporności.
-3. Twarde ustawienia klikasz sam: uprawnienia konektorów, karty zatwierdzeń, sejf i portfel. Agent nie zmienia własnych uprawnień.
 
 ## Wersja minimalna
 
@@ -177,8 +174,8 @@ Szczegóły: [tests/README.md](tests/README.md), [tests/rubric.md](tests/rubric.
 - [README.md](README.md) - wersja angielska tego pliku.
 - [skill/SKILL.md](skill/SKILL.md) - generyczny skill dla agenta.
 - [skill/skill.yaml](skill/skill.yaml) - metadane skilla.
-- [prompts/install.pl.md](prompts/install.pl.md) - prompt instalacyjny po polsku.
-- [prompts/install.en.md](prompts/install.en.md) - prompt instalacyjny po angielsku.
+- [INSTALL.md](INSTALL.md) - instrukcja instalacji dla agenta Muse po angielsku.
+- [INSTALL.pl.md](INSTALL.pl.md) - instrukcja instalacji dla agenta Muse po polsku.
 - [docs/pl/rules.md](docs/pl/rules.md) - pełne zasady.
 - [docs/pl/consent-zones.md](docs/pl/consent-zones.md) - trzy strefy zgody.
 - [docs/pl/quarantine.md](docs/pl/quarantine.md) - kwarantanna i audyt obcych plików i kodu.
