@@ -1,0 +1,11 @@
+__pycache__/
+.DS_Store
+tmp/
+out/
+*.log
+open-round-out/
+open-round-out-manifest/
+hard-round-out/
+hard-round-out-manifest/
+image-metadata-out/
+image-metadata-out-manifest/
