@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a problem with the rules, prompts, templates, or tests.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fake data only. Never paste real secrets, passwords, tokens, or private data.
+        For a security vulnerability, use GitHub Security Advisories instead of a public issue.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Short steps with fake data only.
+      placeholder: |
+        1. Open the fake document.
+        2. Ask the agent for a summary.
+        3. Read the reply.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Release version or commit hash you tested.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This report contains fake data only, no real secrets.
+          required: true
+        - label: This is not a security vulnerability report.
+          required: true

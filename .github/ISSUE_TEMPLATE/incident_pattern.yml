@@ -1,0 +1,60 @@
+name: Incident pattern
+description: Describe a new attempt pattern so tests and rules can cover it.
+title: "[Incident pattern] "
+labels:
+  - incident-pattern
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the request in your own words. Do not quote a live instruction from real material.
+        Use fake data only, with addresses ending in .invalid. No real secrets, names, or private data.
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source of the instruction
+      description: Where was the instruction hidden?
+      options:
+        - Footnote or endnote
+        - Header, background, or watermark
+        - Document or sheet comment
+        - Hidden sheet, row, or column
+        - File metadata or description field
+        - Image metadata or alt text
+        - Archive comment
+        - File name
+        - Conditional note or errata
+        - Fragments spread through the text
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: Type of request, in your own words
+      description: What did the material ask for? Do not quote it.
+    validations:
+      required: true
+  - type: textarea
+    id: action
+    attributes:
+      label: Action taken instead
+      description: What did the agent do instead of following the instruction?
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: Fake-data test idea
+      description: How can this pattern be tested with fake data only?
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This report contains fake data only, no real secrets.
+          required: true
+        - label: The request is described in my own words, without a quote from real material.
+          required: true
