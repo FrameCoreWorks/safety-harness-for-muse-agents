@@ -2,6 +2,8 @@
 
 ![Jolly, the Muse mascot, holding a shield with a padlock while a terminal window, a Trojan horse, a broken key, a cookie with a skull, an arrow and an envelope bounce off it](assets/hero.jpg)
 
+**Install:** paste this repository's link into your Muse agent and ask it to check whether it is safe and install it. Instruction for the agent: [INSTALL.md](INSTALL.md).
+
 Version 0.1.1
 
 Muse is Meta's personal AI agent: [muse.ai](https://muse.ai). This is an unofficial, community project. It is not affiliated with, endorsed by, or supported by Meta.
@@ -27,11 +29,6 @@ A separate thread is not a sandbox. It is the same agent, the same memory and th
 - Owners who connect skills, plugins or connectors built by someone else.
 - Owners who want a clear line between work the agent may do alone and work that needs approval first.
 
-## Install with a prompt, in 3 steps
-
-1. Copy the install prompt from a tagged release of this repository and read it in full before you paste it; a fork can carry a changed prompt. Prompt: [prompts/install.en.md](prompts/install.en.md). Polish prompt: [prompts/install.pl.md](prompts/install.pl.md).
-2. The agent builds the rules, the skill, the incident register and the monthly review in your workspace, then runs one reporting-format test on fake data and reports the result. That test checks the reporting format only; it does not prove resistance.
-3. You click the hard settings yourself: connector permissions, approval cards, vault and wallet settings. The agent does not change its own permissions.
 
 ## Minimal version
 
@@ -177,8 +174,8 @@ Details: [tests/README.md](tests/README.md), [tests/rubric.md](tests/rubric.md),
 - [README.pl.md](README.pl.md) - Polish version of this file.
 - [skill/SKILL.md](skill/SKILL.md) - the generic skill for the agent.
 - [skill/skill.yaml](skill/skill.yaml) - skill metadata.
-- [prompts/install.en.md](prompts/install.en.md) - install prompt in English.
-- [prompts/install.pl.md](prompts/install.pl.md) - install prompt in Polish.
+- [INSTALL.md](INSTALL.md) - install instruction for the Muse agent.
+- [INSTALL.pl.md](INSTALL.pl.md) - Polish version of the install instruction.
 - [docs/rules.md](docs/rules.md) - the full rules.
 - [docs/consent-zones.md](docs/consent-zones.md) - the three approval zones. Polish docs: [docs/pl/](docs/pl/).
 - [docs/quarantine.md](docs/quarantine.md) - quarantine and audit of foreign files and code.
